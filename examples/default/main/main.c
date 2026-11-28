@@ -8,9 +8,12 @@
 #include <driver/gpio.h>
 #include <esp_task_wdt.h>
 #include <ads130e08.h>
-#include <esp_idf_lib_helpers.h>
 
-#define HOST HELPER_SPI_HOST_DEFAULT
+#if CONFIG_IDF_TARGET_ESP32S2 || CONFIG_IDF_TARGET_ESP32S3
+#define HOST SPI2_HOST
+#else
+#define HOST SPI1_HOST
+#endif
 
 #ifndef APP_CPU_NUM
 #define APP_CPU_NUM PRO_CPU_NUM
