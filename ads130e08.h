@@ -248,10 +248,10 @@ typedef struct
 
 typedef struct
 {
-    uint8_t fault_statp;
-    uint8_t fault_statn;
-    uint8_t gpios_level;
-    int16_t channels_raw[8];
+    uint8_t fault_statp;      /**< Fault status of the positive inputs */
+    uint8_t fault_statn;      /**< Fault status of the negative inputs */
+    uint8_t gpios_level;      /**< Levels of the four GPIO pins, bit 3 is GPIO4 */
+    int16_t channels_raw[8];  /**< Raw two's complement samples of the channels */
 } ads130e08_raw_data_t;
 
 /**

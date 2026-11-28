@@ -316,11 +316,12 @@ esp_err_t ads130e08_get_rdata(ads130e08_t *dev, ads130e08_raw_data_t *raw_data)
 
     uint32_t status_bits;
 
-    status_bits = ((rx[1] | rx[2] | rx[3]) & 0x00FFFFFF);
+    status_bits = ((uint32_t)rx[1] << 16) | ((uint32_t)rx[2] << 8) | (uint32_t)rx[3];
 
-    raw_data->fault_statp = (uint8_t)(status_bits & 0x000FF000);
-    raw_data->fault_statn = (uint8_t)(status_bits & 0x00000FF0);
-    raw_data->gpios_level = (uint8_t)(status_bits & 0x0000000F);
+    // the status word is 1100 + FAULT_STATP[7:0] + FAULT_STATN[7:0] + GPIO[7:4]
+    raw_data->fault_statp = (uint8_t)((status_bits >> 12) & 0xFF);
+    raw_data->fault_statn = (uint8_t)((status_bits >> 4) & 0xFF);
+    raw_data->gpios_level = (uint8_t)(status_bits & 0x0F);
 
     uint16_t adc_raw_two_complememt;
 
