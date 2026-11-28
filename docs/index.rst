@@ -1,17 +1,17 @@
 ads130e08: Driver for the ADS130E08 ADC
 =======================================
 
-Driver for the Texas Instruments ADS130E08 eight-channel, 24-bit,
+Driver for the Texas Instruments ADS130E08 eight-channel, 16-bit,
 simultaneous-sampling delta-sigma ADC. The chip is the 16 kSPS member of the
 ADS131 family: eight differential inputs are sampled at the same instant, each
-with its own 24-bit converter and a programmable gain stage. It is meant for
+with its own 16-bit converter and a programmable gain stage. It is meant for
 three-phase power meters, energy monitoring and multi-channel data acquisition,
 where all channels must be sampled together.
 
 Features
 --------
 
-* Eight differential channels, 24-bit two's complement, sampled simultaneously.
+* Eight differential channels, 16-bit two's complement, sampled simultaneously.
 * Per-channel PGA gain of 1, 2 or 8.
 * Per-channel input multiplexer: normal input, shorted input for offset and
   noise measurement, ``MVDD`` supply measurement, internal temperature sensor,
@@ -99,8 +99,9 @@ Limitations
 * The driver does not serialise access to the descriptor. A descriptor used
   from one task, as in the example, needs no locking; several tasks must
   provide their own mutex.
-* The 24-bit values are returned as ``int16_t``; the extra low byte of the
-  frame is read and discarded, so the noise floor below 16 bits is not visible.
+* The status word is decoded but its ``1100`` preamble is not verified, so a
+  misaligned frame is not detected; the sample values are taken from the frame
+  as-is.
 * The example waits for ``DRDY`` through a GPIO interrupt; polling ``DRDY`` is
   possible but loses samples when the loop is slower than the data rate.
 
